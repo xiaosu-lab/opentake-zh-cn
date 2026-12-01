@@ -1,0 +1,38 @@
+// update: Simplified Chinese. The update notice and the About popover.
+import type { Shape } from "../core";
+import type { update as english } from "../en/update";
+
+export const update = {
+  "update.ready": "OpenTake {version} 已准备就绪",
+  "update.out": "OpenTake {version} 已发布",
+  "update.restartLater": "请保存录制后重启。",
+  "update.restartNow": "重启应用即可更新，约需几秒钟。",
+  "update.downloadFailed": "下载未完成，请到发布页面下载。",
+  "update.macManual": "此 Mac 版本暂时无法自行更新，请下载新版本。",
+  "update.manual": "此版本无法自行更新，请下载新版本。",
+  "update.devNever": "开发版本不会安装更新",
+  "update.waitsBusy": "等待录制或导出完成",
+  "update.restart": "重启",
+  "update.download": "下载",
+  "update.later": "稍后",
+  "update.whatsNew": "新增内容",
+  "update.offLine": "此汉化版本已关闭官方自动更新。",
+  "update.checking": "正在检查更新",
+  "update.latest": "当前已是最新版本。",
+  "update.downloading": "正在下载 {version}",
+  "update.downloadingPct": "正在下载 {version}（{percent}%）",
+  "update.theUpdate": "更新",
+  "update.readyLine": "{version} 已准备就绪。重启即可更新。",
+  "update.availableLine": "{version} 已发布。",
+  "update.checkFailed": "检查更新失败。",
+  "update.autoInstall": "更新将自动安装。",
+  "update.notifyOnly": "有新版本时会通知你。",
+  "update.about": "关于",
+  "update.aboutAria": "关于 OpenTake",
+  "update.available": "有可用更新",
+  "update.byline": "Quetzal 开发，免费开源。",
+  "update.restartToUpdate": "重启以更新",
+  "update.check": "检查更新",
+  "update.notes": "发布说明",
+  "update.source": "GitHub 源码",
+} satisfies Shape<typeof english>;

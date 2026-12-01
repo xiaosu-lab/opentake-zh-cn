@@ -1,0 +1,37 @@
+// ui: Simplified Chinese. The shared controls, and every card title (the card's mark is found by its title).
+import type { Shape } from "../core";
+import type { ui as english } from "../en/ui";
+
+export const ui = {
+  "ui.toggle": "切换",
+  "card.look": "录制风格",
+  "card.frame": "画幅",
+  "card.background": "背景",
+  "card.screenWindow": "屏幕窗口",
+  "card.cameraWindow": "摄像头窗口",
+  "card.camera": "摄像头",
+  "card.pointer": "指针",
+  "card.drawOnScreen": "屏幕标注",
+  "card.keystrokes": "按键显示",
+  "card.logo": "徽标",
+  "card.nameCard": "姓名条",
+  "card.introOutro": "片头和片尾",
+  "card.recording": "录制",
+  "card.autoZoom": "自动缩放",
+  "card.whenYouStop": "停止录制时",
+  "card.input": "输入",
+  "card.sound": "声音",
+  "card.lightColour": "光线与色彩",
+  "card.detail": "细节",
+  "card.framing": "构图",
+  "card.scroll": "滚动",
+  "card.script": "脚本",
+  "card.overlay": "浮层",
+  "card.popOut": "独立窗口",
+  "card.keys": "快捷键",
+  "card.recordingsFolder": "录制文件夹",
+  "card.exports": "导出",
+  "card.help": "帮助",
+  "card.language": "语言",
+  "card.appearance": "外观",
+} satisfies Shape<typeof english>;

@@ -1,0 +1,101 @@
+# Localized build with its own Windows installation identity.
+appId: app.quetzaltech.opentake.zh-cn
+productName: OpenTake zh-CN
+copyright: Copyright © 2026 Quetzal
+artifactName: OpenTake-${version}-zh-CN-${os}-${arch}-setup.${ext}
+
+directories:
+  output: release/${version}
+  buildResources: build
+
+# The renderer and main are bundled by electron-vite into out/. The only packages the main
+# process loads at runtime are ffmpeg-static, uiohook-napi and node-gyp-build, so every other
+# dependency (react, geist and the Next.js it pulls in, mediapipe, vosk...) stays out of the app.
+files:
+  - out/**
+  - "!out/mcp/**"
+  - package.json
+  - "!**/*.map"
+  - "!node_modules/**"
+  - node_modules/ffmpeg-static/index.js
+  - node_modules/ffmpeg-static/package.json
+  - node_modules/ffmpeg-static/LICENSE
+  - node_modules/ffmpeg-static/ffmpeg
+  - node_modules/ffmpeg-static/ffmpeg.exe
+  - node_modules/ffmpeg-static/*.LICENSE
+  - node_modules/ffmpeg-static/*.README
+  - node_modules/uiohook-napi/package.json
+  - node_modules/uiohook-napi/LICENSE
+  - node_modules/uiohook-napi/dist/**
+  - node_modules/uiohook-napi/prebuilds/**
+  - node_modules/node-gyp-build/**
+
+extraResources:
+  - from: LICENSE
+    to: LICENSE
+  # the MCP server for Claude and Codex (scripts/build-mcp.mjs): outside the asar archive, so the app's
+  # own executable can run it in Node mode (ELECTRON_RUN_AS_NODE=1)
+  - from: out/mcp
+    to: mcp
+  - from: THIRD_PARTY_NOTICES.md
+    to: THIRD_PARTY_NOTICES.md
+
+asar: true
+# Executables and native addons cannot run from inside the asar archive.
+# src/main/record/export.ts already swaps "app.asar" for "app.asar.unpacked" in the ffmpeg path.
+asarUnpack:
+  - node_modules/ffmpeg-static/**
+  - node_modules/uiohook-napi/**
+
+# uiohook-napi ships N-API prebuilds for every platform; nothing to compile.
+npmRebuild: false
+
+win:
+  icon: build/icon.png
+  target:
+    - target: nsis
+      arch: [x64]
+    - target: portable
+      arch: [x64]
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: OpenTake zh-CN
+  installerLanguages: [en_US, es_ES, zh_CN]
+  license: LICENSE
+
+portable:
+  artifactName: OpenTake-${version}-zh-CN-win-${arch}-portable.${ext}
+
+mac:
+  icon: build/icon.png
+  category: public.app-category.video
+  # ffmpeg-static downloads ONE binary for the arch npm installed on, so each mac arch is
+  # built on its own runner (see .github/workflows/release.yml). Locally: --x64 or --arm64.
+  target:
+    - target: dmg
+  hardenedRuntime: true
+  gatekeeperAssess: false
+  entitlements: build/entitlements.mac.plist
+  entitlementsInherit: build/entitlements.mac.plist
+  extendInfo:
+    NSCameraUsageDescription: OpenTake uses your camera to record you and to preview the camera look.
+    NSMicrophoneUsageDescription: OpenTake uses your microphone to record and clean up your voice, and for teleprompter voice tracking.
+    NSScreenCaptureUsageDescription: OpenTake records your screen when you choose a screen or window to capture.
+
+dmg:
+  artifactName: ${productName}-${version}-mac-${arch}.${ext}
+
+linux:
+  icon: build/icon.png
+  category: AudioVideo
+  target:
+    - target: AppImage
+      arch: [x64]
+  synopsis: Free desktop recording studio
+
+publish: null
